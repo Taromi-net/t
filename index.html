@@ -1,11 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=./en/">
-  <title>Redirecting...</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Engineering Dashboard</title>
+  <style>
+    :root {
+      --bg-main: #f4f7f9;
+      --bg-surface: rgba(255, 255, 255, 0.75);
+      --color-primary: #0f4c5c;
+      --color-accent: #00a8a8;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --border-glass: rgba(15, 76, 92, 0.12);
+      --shadow-card: 0 8px 30px rgba(15, 76, 92, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, sans-serif; }
+
+    body {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(0, 168, 168, 0.09) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(15, 76, 92, 0.08) 0%, transparent 40%),
+        var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 2rem;
+    }
+
+    .brand {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+    .brand span { color: var(--color-accent); }
+
+    .badge {
+      background: rgba(0, 168, 168, 0.12);
+      color: var(--color-primary);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid rgba(0, 168, 168, 0.25);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-glass);
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(15, 76, 92, 0.1);
+    }
+
+    .card-label {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--color-primary);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-meta {
+      font-size: 0.85rem;
+      color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      grid-column: 1 / -1;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .btn {
+      background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+      color: #fff;
+      border: none;
+      padding: 0.75rem 1.5rem;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+    .btn:hover { opacity: 0.9; }
+  </style>
 </head>
 <body>
-  <p><a href="./en/">English</a> | <a href="./fa/">فارسی</a></p>
+  <div class="container">
+    <header>
+      <div class="brand">CORE<span>ENG</span> Systems</div>
+      <div class="badge">System Operational • 99.98%</div>
+    </header>
+
+    <div class="grid">
+      <div class="card hero-card">
+        <div>
+          <h1 style="color: var(--color-primary); font-size: 1.6rem; margin-bottom: 0.3rem;">Engineering Overview</h1>
+          <p style="color: var(--text-muted);">Real-time infrastructure telemetry and deployment metrics.</p>
+        </div>
+        <button class="btn">Export Report</button>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Active Nodes</div>
+        <div class="card-value">48</div>
+        <div class="card-meta">+4 since last week</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Avg Latency</div>
+        <div class="card-value">14 ms</div>
+        <div class="card-meta">Optimal performance</div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Build Success</div>
+        <div class="card-value">99.4%</div>
+        <div class="card-meta">142 / 143 passed</div>
+      </div>
+    </div>
+  </div>
 </body>
 </html>
