@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fatemeh.taromi.net/sitemap.xml
